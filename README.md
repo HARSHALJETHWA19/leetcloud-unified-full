@@ -1,5 +1,5 @@
 
-# LeetCloud Unified (Day-2 + Day-3)
+# Unified (Day-2 + Day-3)
 
 This repo unifies the Day-2 **Docker Hello World** lab and the Day-3 **Docker Nginx** lab behind a single FastAPI backend and a simple static UI served at `/ui`.
 
