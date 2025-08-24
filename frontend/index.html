@@ -1,0 +1,66 @@
+
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>LeetCloud Labs (Unified)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; padding: 24px; max-width: 900px; margin: auto; }
+      .card { border: 1px solid #ddd; border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+      button { padding: 8px 12px; border-radius: 8px; border: 1px solid #ccc; background: #f6f6f6; cursor: pointer; }
+      button:hover { background: #eee; }
+      code { background: #f5f5f5; padding: 2px 6px; border-radius: 6px; }
+    </style>
+  </head>
+  <body>
+    <h1>LeetCloud Labs</h1>
+    <p>Unified Day-2 (Hello World) and Day-3 (Nginx) labs.</p>
+
+    <div id="labs"></div>
+
+    <script>
+      const api = location.origin;
+      async function loadLabs() {
+        const res = await fetch(api + "/labs");
+        const labs = await res.json();
+        const el = document.getElementById("labs");
+        el.innerHTML = "";
+        labs.forEach(lab => {
+          const div = document.createElement("div");
+          div.className = "card";
+          div.innerHTML = `
+            <h3>${lab.title}</h3>
+            <p>${lab.description}</p>
+            <button data-id="${lab.id}">Start attempt</button>
+            <span class="status" id="s-${lab.id}"></span>
+          `;
+          el.appendChild(div);
+          div.querySelector("button").onclick = async () => {
+            const s = document.getElementById("s-"+lab.id);
+            s.textContent = " starting...";
+            const r = await fetch(api + "/attempts/start", {
+              method: "POST",
+              headers: {"Content-Type": "application/json"},
+              body: JSON.stringify({ lab_id: lab.id })
+            });
+            const data = await r.json();
+            if (r.ok) {
+              s.textContent = " attempt " + data.attempt_id + " started. grading...";
+              const g = await fetch(api + `/attempts/${data.attempt_id}/grade`, { method: "POST" });
+              const out = await g.json();
+              if (g.ok && out.passed) {
+                s.textContent = " ✅ passed";
+              } else {
+                s.textContent = " ❌ failed (" + (out.logs || out.http_status || out.detail || "check logs") + ")";
+              }
+            } else {
+              s.textContent = " error: " + (data.detail || "start failed");
+            }
+          };
+        });
+      }
+      loadLabs();
+    </script>
+  </body>
+</html>

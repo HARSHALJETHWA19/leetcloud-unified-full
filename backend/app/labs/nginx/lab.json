@@ -1,0 +1,6 @@
+{
+  "id": "nginx",
+  "title": "Day-3: Docker Nginx Web Server",
+  "description": "Build and run Nginx serving a custom index.html",
+  "expected": "Hello from Nginx Lab!"
+}

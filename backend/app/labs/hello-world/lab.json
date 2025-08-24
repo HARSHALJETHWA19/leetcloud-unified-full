@@ -1,0 +1,6 @@
+{
+  "id": "hello-world",
+  "title": "Day-2: Docker Hello World",
+  "description": "Build and run a Docker image that prints 'Hello, World!'",
+  "expected": "Hello, World!"
+}
